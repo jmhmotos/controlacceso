@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Normas controles de acceso</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font and background color */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Blue to white linear gradient background */
+            background: linear-gradient(to bottom, #e0f2fe, #ffffff); /* Light blue to white */
+        }
+        /* Custom scrollbar for content areas */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #e2e8f0; /* Light gray track */
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #94a3b8; /* Gray thumb */
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #64748b; /* Darker gray on hover */
+        }
+        /* New style for block highlighting (kept in CSS but not used by JS for 2.1 anymore) */
+        .block-highlight {
+            background-color: #e0f2fe; /* Light blue background for highlighted blocks */
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 8px; /* Space between highlighted blocks */
+            display: block; /* Ensures it takes full width */
+        }
+    </style>
+</head>
+<body class="p-4">
+    <div class="max-w-6xl mx-auto bg-white p-8 rounded-lg shadow-xl border border-gray-200">
+        <h1 class="text-4xl font-extrabold text-center text-gray-800 mb-8">Normas controles de acceso</h1>
+
+        <!-- Hidden text area for pre-filled rules content -->
+        <!-- This textarea is used as the source for the rules, but not displayed to the user. -->
+        <textarea id="rulesText" class="hidden"></textarea>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Section Buttons Area -->
+            <div class="lg:w-1/3">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Secciones de Normas:</h2>
+                <div id="sectionButtons" class="bg-gray-50 p-4 rounded-lg border border-gray-200 min-h-[200px] max-h-[600px] overflow-y-auto custom-scrollbar space-y-2">
+                    <p class="text-gray-500 italic">Cargando secciones...</p>
+                </div>
+            </div>
+
+            <!-- Section Content Display Area -->
+            <div class="lg:w-2/3">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Contenido de la Sección:</h2>
+                <div id="sectionContentDisplay" class="bg-gray-50 p-6 rounded-lg border border-gray-200 min-h-[200px] max-h-[600px] overflow-y-auto custom-scrollbar text-gray-800 leading-relaxed">
+                    <p class="text-gray-500 italic">Selecciona una sección para ver su contenido aquí.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Pre-fill the textarea with the content from the PDF
+        let prefilledContent = `
+Firmado por: SEBASTIAN NARANJO
+ GONZALEZ
+
+Cargo: JEFE DE SEGURIDAD OPERATIVA
+
+Organización: AUTORIDAD PORTUARIA DE Fecha firma: 15/10/2019 14:23:10 CEST
+ VALENCIA
+
+Identificador UXTX Tvc+ 0HP4 AKqq s4ew Pnts OvY
+ URL https://valenciaportse.gob.es/Sede Electronica
+
+valenciaport
+
+Autoridad Portuaria de Valencia
+
+ORDEN DEL SERVICIO
+
+POLICIA PORTU
+
+Asunto: Normas de actuación para los agentes de la Policía Portuaria
+ en los controles de acceso a la zona controlada del Puerto
+ de Valencia, y de permanencia en la misma.
+
+1. NORMAS GENERALES
+
+Sólo se permitirá el acceso a la zona controlada del Puerto de Valencia a
+ aquellas personas que tengan trabajo o misión en el interior de la zona
+ citada y estén completamente identificadas mediante Tarjeta de Acceso al
+ Puerto emitida por la APV, Documento Nacional de Identidad,
+ Número de Identificación de Extranjeros, Pasaporte, Permiso de
+ Conducción, Libreta Marítima DIM (documento de identificación del
+ marino), o documento de análoga eficacia. Para tal efecto, los agentes
+ de servicio en los controles velarán porque las barreras permanezcan
+ bajadas en todo momento, levantando las mismas sólo para permitir el
+ acceso de las personas y vehículos autorizados, o para permitirles
+ abandonar la zona controlada por el carril de retorno.
+
+No se permitirá el paso de ninguna persona que no pueda acreditar su
+ identidad mediante la exhibición de cualquiera de los documentos reseñados
+ en el párrafo anterior. Aunque el agente de servicio en el control no podrá
+ retener la documentación, sí deberá exigir que ésta sea entregada en mano
+ para que dicho agente pueda realizar las comprobaciones que resulten
+ necesarias en orden a verificar la autenticidad del documento.
+
+La tarjeta de acceso al puerto, emitida por la Autoridad Portuaria de
+ Valencia, es personal e intransferible. Si el titular de la tarjeta no coincidiera
+ con la persona que la usa, la tarjeta deberá ser retirada por el agente, el
+ cual redactará un parte del servicio, especificando el motivo de la retirada y
+ adjuntando la misma.
+
+Unidad de Seguridad Operativa
+
+Página 1 de 10:
+
+Revisión 03: 14 de octubre de 2019
+
+Scanned with
+
+CS CamScanner
+
+
+Cargo: JEFE DE SEGURIDAD OPERATIVA
+
+Organización: AUTORIDAD PORTUARIA DE Fecha firma: 15/10/2019 14:23:10 CEST
+ VALENCIA
+
+Identificador UXTX Tvc+ 0HP4 AKqq s4ew Pnts OvY
+ URL https://valenciaportsa.gob.es/Sede Electronica
+
+Firmado por: SEBASTIAN NARANJO
+
+valenciaport
+
+Autoridad Portuaria de Valencia
+
+POLICIA PORTUA
+
+La tarjeta de acceso al puerto no debe considerarse un salvoconducto que
+ permita libremente el paso a su titular, sino una forma más eficaz de
+ control de los usuarios. La citada tarjeta se emite para facilitar el acceso al
+ usuario que va a realizar su actividad laboral dentro de la zona controlada.
+ Por tal razón, si el usuario no se dirige a trabajar, no tiene autorizada su
+ entrada.
+
+Los agentes de servicio en los controles de acceso prohibirán la entrada en
+ la zona controlada, sin perjuicio de la cumplimentación, en su caso, de los
+ correspondientes boletines de denuncia, a los conductores de los vehículos
+ que infrinjan las normas sobre Tráfico y Seguridad Vial, como, por ejemplo:
+ (i) conductores de ciclomotores y motocicletas sin casco de protección
+ obligatorio, (ii) aquellos que utilicen el teléfono móvil mientras conducen,
+ (iii) vehículos de transporte de mercancías con la carga dispuesta
+ indebidamente, etc. Dicha prohibición quedará sin efecto cuando cese la
+ infracción.
+
+Los transportes colectivos de viajeros y de transporte escolar, salvo
+ indicación expresa, no tienen autorización de paso, aunque el vehículo
+ debido a sus dimensiones active el gálibo de altura de los carriles
+ automáticos. Así mismo, si se tiene constancia de que algún otro vehículo
+ capaz de activar el citado detector (camiones, furgonetas, maquinaria de
+ obras públicas etc.), accediera al interior de la zona controlada únicamente
+ de paso, sin tener trabajo o misión en el interior de la misma, tampoco
+ gozará de autorización para acceder al puerto. Cuando se observe la
+ entrada de algún vehículo de los anteriormente citados, el agente de
+ servicio en el control de acceso intentará detenerlo y, si esto no fuera
+ posible, en cualquier caso, dará aviso al jefe de servicio.
+
+Si el agente detectara indicios que hicieren sospechar un intento de entrada
+ fraudulenta, posible ilícito administrativo o penal, y cuando sea ordenado
+ por sus superiores, por incremento del nivel de protección u otras
+ circunstancias, podrá exigir que la persona que intenta acceder a la zona
+ controlada facilite la requisa del vehículo y de las pertenencias que lleve
+ consigo. La negativa a dicha requisa conllevará la prohibición de entrada a
+ la zona controlada.
+
+Unidad de Seguridad Operativa
+
+Página 2 de 10
+
+Revisión 03: 14 de octubre de 2019
+
+Scanned with
+
+CS CamScanner
+
+
+Firmado por: SEBASTIAN NARANJO
+ GONZALEZ
+
+Cargo: JEFE DE SEGURIDAD OPERATIVA
+
+Organización: AUTORIDAD PORTUARIA DE Fecha firma: 15/10/2019 14:23:10 CEST
+ VALENCIA
+
+Identificador UXTX Tvc+ 0HP4 AKqq s4ew Pnts OvY
+ URL https://valenciaportse gob es/SedeElectronica
+
+valenciaport
+
+Autoridad Portuaria de Valencia
+
+2. HORARIO
+
+POLICIA PORTU
+
+ARIA
+
+Los carriles de control manual de los accesos estarán operativos
+ permanentemente, durante los tres turnos, todos los días del año.
+
+Los carriles automáticos se cerrarán en horario nocturno y jornadas festivas
+ para facilitar un mejor control de acuerdo con las instrucciones que se
+ detallan más adelante.
+
+Cualquier variación sobre este horario, sólo podrá decidirse por la Jefatura
+ de Policía Portuaria; y, en casos excepcionales, por el jefe de servicio, en
+ atención a circunstancias extraordinarias y debiendo reportar dicha
+ contingencia por escrito.
+
+2.1. Cierre de los carriles automáticos
+
+Los carriles automáticos que se señalan a continuación se llevará a cabo
+ como se indica más adelante:
+
+Carriles afectados
+
+✓ Acceso Norte: Carril nº 3
+
+✓ Acceso Sur: Carriles 3, 4 y 5
+
+Horario de cierre
+
+En los días laborables se cerrarán los carriles afectados, desde las 21.00
+ horas en el Acceso Norte y desde las 22.00 horas en el Acceso Sur, hasta
+ las 06.30 horas del día siguiente, salvo que sea festivo.
+
+Durante los días festivos permanecerán cerrados.
+
+Los sábados, se procederá al cierre a las 14.30 horas, y permanecerán
+ cerrados hasta las 06.30 horas del lunes siguiente, salvo que éste sea
+ festivo.
+
+También se podrán cerrar dichos carriles cuando, por circunstancias
+ especiales, lo determine el jefe de servicio.
+
+Unidad de Seguridad Operativa
+
+Página 3 de 10
+
+Revisión 03: 14 de octubre de 2019
+
+Scanned with
+
+CS CamScanner
+
+
+Firmado por: SEBASTIAN NARANJO
+ GONZALEZ
+
+Cargo: JEFE DE SEGURIDAD OPERATIVA
+
+Organización: AUTORIDAD PORTUARIA DE Fecha firma: 15/10/2019 14:23:10 CEST
+ VALENCIA
+
+Identificador UXTX Tvc+ 0HP4 AKqq s4ew Pnts OvY
+ URL https://valenciaportse gob.es/SedeElectronica
+
+valenciaport
+
+Autoridad Portuaria de Valencia
+
+POLICIA PORTU
+
+El citado cierre se llevará a cabo utilizando la señalización circunstancial
+ asignada a cada control, debiendo ajustar también las leyendas de la
+ señalización variable de los paneles ubicados en el pórtico del Acceso Sur.
+
+3. CONTROL DE USUARIOS
+
+3.1. Usuarios con tarjeta de acceso.
+
+Los usuarios que accedan a la zona controlada por el carril manual,
+ presentando la tarjeta de la Autoridad Portuaria de Valencia, deberán
+ entregar la misma al agente de servicio.
+
+Dicho agente comprobará que corresponde a su titular, observando la
+ fotografía (si tuviera duda, solicitará cualquiera de los documentos
+ indicados en las normas generales de la presente orden) y pasará la
+ tarjeta por el lector interior del acceso, para proceder a la apertura
+ de la barrera. Si en dicha comprobación se detectara que la tarjeta no
+ corresponde a su titular, está suspendida o caducada, se observarán
+ las instrucciones que se indican a continuación en el epígrafe
+ "Retirada de tarjetas de acceso".
+
+Si el usuario accede por el carril manual, presentando la tarjeta de
+ acceso, mientras los carriles automáticos estuviesen abiertos, se le
+ hará hincapié en que debe utilizar los mismos en el futuro.
+
+3.2. Usuarios sin tarjeta de acceso
+
+Los usuarios que accedan a la zona controlada y carezcan de tarjeta
+ de la APV, deberán presentar al agente cualquiera de los documentos
+ identificativos reseñados en las normas generales, recabando éste los
+ datos necesarios para cumplimentar la ficha del programa
+ informático, cumplimentando todos los campos del mismo. Se
+ imprimirá y entregará el volante de autorización de paso
+ correspondiente.
+
+Unidad de Seguridad Operativa
+
+Página 4 de 10
+
+Revisión 03: 14 de octubre de 2019
+
+Scanned with
+
+CS CamScanner
+
+
+valenciaport
+
+Autoridad Portuaria de Valencia
+
+4. PEATONES
+
+POLICIA PORTU
+
+En el Acceso Norte, se controlará el acceso de los peatones al interior de
+ la zona controlada, debiendo seguir con carácter general los mismos
+ criterios que se toman con las personas que acceden con vehículo (destino,
+ solicitud de documentación, etc.), negando la entrada a toda persona que
+ carezca de trabajo o misión en el puerto.
+
+En el Acceso Sur, se prohibirá el acceso de peatones.
+
+Firmado por: SEBASTIAN NARANJO
+ GONZALEZ
+
+Cargo: JEFE DE SEGURIDAD OPERATIVA
+
+Organización: AUTORIDAD PORTUARIA DE Fecha firma: 15/10/2019 14:23:10 CEST
+ VALENCIA
+
+Identificador UXTX Tvc+ OHP4 AKqq s4ew Prits OvY
+ URL https://valenciaportse gob es/Sede Electronica
+
+5. FUERZAS Y CUERPOS DE SEGURIDAD Y OTROS FUNCIONARIOS
+
+Los funcionarios pertenecientes a las Fuerzas y Cuerpos de Seguridad con
+ competencias en la zona de servicio del puerto (Guardia Civil, Cuerpo
+ Nacional de Policía y Unidad del CNP adscrita a la Generalidad Valenciana),
+ así como los funcionarios de Vigilancia Aduanera, Capitanía Marítima,
+ Comandancia Naval y Aduana, tienen autorización de entrada en la zona
+ controlada cuando estén de servicio y se hallen desempeñando sus
+ funciones de forma oficial. Si dichos funcionarios van uniformados y a bordo
+ de vehículos oficiales, se les franqueará el paso sin más trámite. En caso
+ contrario, deberán acreditarse mediante la exhibición de su credencial.
+
+Los funcionarios de la Policía Local de Valencia, y resto de funcionarios de
+ las Administraciones Públicas, debidamente acreditados, deberán justificar
+ su necesidad de acceso a la zona controlada.
+
+6. TAXIS
+
+Sólo están autorizados a entrar en la zona controlada los taxis que lleven a
+ bordo pasajeros autorizados, o se dirijan a recoger a personas que se hallen
+ en dicha zona controlada. Por tanto, no existe una autorización general de
+ paso para los taxis por los controles de acceso, debiendo cumplir los
+ requisitos mencionados.
+
+En el caso que el taxi lleve pasajeros, se identificará siempre al menos a
+ uno de ellos. Y en el caso de circular sin pasajeros, se identificará siempre
+ al conductor del taxi.
+
+Unidad de Seguridad Operativa
+
+Página 5 de 10
+
+Revisión 03: 14 de octubre de 2019
+
+Scanned with
+ CS CamScanner
+
+
+Firmado por: SEBASTIAN NARANJO
+ GONZALEZ
+
+Cargo: JEFE DE SEGURIDAD OPERATIVA
+
+Organización: AUTORIDAD PORTUARIA DE Fecha firma: 15/10/2019 14:23:10 CEST
+ VALENCIA
+
+Identificador UXTX Tvc OHP4 AKqq s4ew Pnts DvY
+ URL https://valenciaportse.gob.es/SedeElectronica
+
+valenciaport
+
+Autoridad Portuaria de Valencia
+
+POLICIA PORTU
+
+ARIA
+
+7. PESCADORES DE RECREO
+
+En cumplimiento de las normas previstas en la autorización emitida por la
+ Autoridad Portuaria de Valencia a la Federación de Pesca de la Comunidad
+ Valenciana, los pescadores federados que estén autorizados a acceder a la
+ Zona de Pesca Controlada (ZPC) del Puerto de Valencia, y en concreto a la
+ subzona autorizada del "Dique del Este", sólo podrán acceder a la misma
+ mediante autobús, descartándose el uso de vehículo privado.
+
+El autobús accederá a la ZPC por el Control de Acceso Norte, observando el
+ agente de servicio en ese acceso que se cumplen las normas establecidas
+ en dicha autorización, prestando especial atención al cumplimiento del
+ punto 6: "Horarios y condiciones de acceso al Puerto".
+
+8. CONSORCIO VALENCIA 2007
+
+Con carácter general, salvo que dispongan de tarjeta de acceso o
+ autorización expresa, las personas y vehículos con destino u origen en las
+ instalaciones incluidas en el ámbito del convenio interadministrativo suscrito
+ entre la APV y el Consorcio Valencia 2007 (Marina Real Juan Carlos I), no
+ están autorizados a utilizar la zona de acceso controlado del Puerto de
+ Valencia.
+
+9. CONGESTIÓN DE TRÁFICO
+
+La congestión de tráfico, que se puede producir en horas punta, no
+ constituye motivo suficiente para franquear el paso a los vehículos sin
+ efectuar el control de sus ocupantes.
+
+Cuando el agente del control advierta que hay más de tres vehículos en
+ espera de ser atendidos en el carril manual, llevará a cabo el control sin
+ tomar datos de los conductores, pero realizando las averiguaciones
+ pertinentes para decidir si debe autorizar la entrada del vehículo. En
+ cualquier caso, independientemente del número de vehículos en espera, el
+ agente tomará datos de los conductores de motocicletas (el lector LPR,
+ situado en la parte delantera no puede digitalizar la matrícula de los
+
+Unidad de Seguridad Operativa
+
+Página 6 de 10
+
+Revisión 03: 14 de octubre de 2019
+
+Scanned with
+ CS CamScanner
+
+
+الان
+
+Firmado por: SEBASTIAN NARANJO
+ GONZALEZ
+
+Cargo: JEFE DE SEGURIDAD OPERATIVA
+
+Organización: AUTORIDAD PORTUARIA DE Fecha firma: 15/10/2019 14:23:10 CEST
+ VALENCIA
+
+Identificador UXTX Tvc OHP4 AKqq s4ew Prits OvY
+ URL https://valenciaportse gob.es/SedeElectronica
+
+valenciaport
+
+Autoridad Portuaria de Valencia
+
+POLICIA PORTU
+
+vehículos de dos ruedas), y de aquellos conductores cuya justificación de
+ entrada pueda resultar dudosa y no pueda confirmarse en el momento.
+
+10. AVERÍAS DE LAS BARRERAS
+
+Las averías en el sistema de control no constituyen motivo suficiente para
+ franquear el paso a los vehículos sin efectuar el control de sus ocupantes.
+
+Cuando el agente advierta dicha situación, deberá comunicarlo sin demora
+ al jefe de servicio, el cual adoptará, salvo causas de fuerza mayor, las
+ medidas oportunas para reforzar la posta de control con los efectivos
+ disponibles y suficientes para permitir efectuar el control, aunque
+ puntualmente no se graben los datos, retornando a la situación de
+ normalidad cuando el flujo de entrada lo permita.
+
+11. PASAJEROS Y ACOMPAÑAMIENTO CON ORIGEN A TRASMED Y BALEARIA
+
+11.1. Para los pasajeros y/o acompañantes de los mismos con
+ destino a las terminales de pasajeros indicadas se deberán
+ atener a lo siguiente:
+
+✓ Los pasajeros que se dirijan a la terminal de
+ TRASMEDITERRÁNEA, sólo están autorizados a utilizar la
+ zona de acceso controlado del Puerto de Valencia cuando el
+ buque al que se dirijan ya esté atracado en el puerto. Para
+ franquearles el paso, deberán exhibir el billete o la reserva
+ del mismo con algún identificador. Si el buque al que se
+ dirigen no está atracado, se les denegará el paso por la
+ zona controlada, habida cuenta de que dicha terminal se
+ encuentra ubicada fuera de la zona controlada, por lo tanto,
+ en zona de libre acceso.
+
+✓ Los pasajeros que se dirijan a BALEARIA, con destino a
+ los buques que enlazan Valencia con las islas
+ Baleares, están autorizados a utilizar la zona de acceso
+
+*
+
+Unidad de Seguridad Operativa
+
+Página 7 de 10
+
+Revisión 03: 14 de octubre de 2019
+
+Scanned with
+ CS CamScanner
+
+
+Firmado por: SEBASTIAN NARANJO
+ GONZALEZ
+
+Cargo: JEFE DE SEGURIDAD OPERATIVA
+
+Organización: AUTORIDAD PORTUARIA DE Fecha firma: 15/10/2019 14:23:10 CEST
+ VALENCIA
+
+Identificador UXTX Tvc+ OHP4 AKqq stew Pnts OvY
+ URL https://valenciaportse.gob.es/SedeElectronica
+
+valenciaport
+
+Autoridad Portuaria de Valencia
+
+POLICIA PORTU
+
+controlado, pudiendo acceder por cualquiera de los dos
+ controles de acceso. Si éstos no llevan billete, se permitirá
+ el paso después de grabar los datos correspondientes.
+
+✓ Los pasajeros que se dirijan a BALEARIA, con destino a
+ los buques que enlazan Valencia con el puerto
+ argelino de Mostaganem, o cualquier otro destino
+ fuera del territorio Schengen, NO están autorizados a
+ utilizar la zona de acceso controlado a través de los
+ controles de los accesos Norte y Sur, por lo que se les
+ prohibirá el paso, redirigiendo a dichos vehículos hacia el
+ aparcamiento de pre embarque destinado a los mismos.
+
+11.2. Para los pasajeros y / o acompañantes de los mismos con
+ origen en las terminales de pasajeros antes indicadas:
+
+✓ Para la terminal de TRASMEDITERRÁNEA. - Deberán salir
+ obligatoriamente por la salida de la Puerta de Nazaret, no
+ estando autorizados en ningún caso a utilizar la zona
+ controlada a partir del Acceso Norte.
+
+✓ Para la terminal de BALEARIA. Podrán utilizar cualquiera
+ de las dos salidas (Norte o Sur), salvo que la Policía
+ Portuaria determine una salida obligatoria por
+ circunstancias de la explotación, seguridad o protección
+ portuarias.
+
+12. RETIRADA DE TARJETAS DE ACCESO
+
+Los agentes de la Policía Portuaria retirarán las tarjetas a sus portadores,
+reportando la incidencia en un parte del servicio, en los siguientes casos:
+
+✓ Por utilización de la tarjeta por persona distinta de su titular. Además de retirar la tarjeta se identificará plenamente a la persona que la porte (con todos los datos de su filiación que figuran en el DNI), prohibiéndole el acceso a la zona controlada salvo que pueda demostrar fehacientemente que va a realizar una actividad autorizada en el interior de la zona controlada.
+
+✓ Por utilización indebida de la tarjeta por su titular.
+
+✓ Por tratarse de una tarjeta suspendida. En este caso la persona que porte la tarjeta suspendida deberá acreditar fehacientemente que va a realizar una actividad autorizada en el interior de la zona controlada para que se le franquee el paso.
+
+✓ Cuando la tarjeta esté caducada.
+
+✓ Cuando el deterioro de la misma haga imposible la
+ identificación de la persona autorizada.
+
+13. CONTROLES DE PERMANENCIA EN LA ZONA CONTROLADA
+ La Jefatura de Policía Portuaria podrá ordenar el establecimiento de
+ controles aleatorios en algún punto de la zona controlada, en atención a
+ circunstancias excepcionales. En dichos controles, que permanecerán el
+ tiempo mínimo imprescindible para la consecución del objetivo perseguido,
+ se observarán con carácter general las presentes instrucciones en lo que
+ sea de aplicación, así como las normas específicas que se dicten al efecto.
+
+Los agentes de la Policía Portuaria podrán requerir en cualquier momento a
+ las personas que se hallen en el interior de la zona controlada que
+ justifiquen el motivo de su estancia en la misma.
+
+Si la persona requerida fuera sorprendida realizando alguna actividad
+ prohibida; o para la que se requiere autorización, sin tenerla; o se negara a
+ identificarse; o no pudiere demostrar de forma fehaciente la justificación de
+ su estancia en la zona controlada, a juicio de dicho agente; el policía
+ ordenará su salida inmediata de dicha zona. Todo ello, sin perjuicio del
+ resto de diligencias que dicte la situación.
+
+14. INCREMENTO DEL NIVEL DE PROTECCIÓN
+
+En caso de incremento del nivel de protección al nivel 2, se adoptarán las
+ medidas de control adicionales que ordene la Jefatura de Policía Portuaria.
+
+En caso de incremento de nivel de protección del puerto al nivel 3, se
+ adoptarán las medidas de control adicionales que ordene el mando de las
+ Fuerzas y Cuerpos de Seguridad que tenga encomendada la protección del
+ puerto, y que serán transmitidas por la Jefatura de Policía Portuaria.
+
+Unidad de Seguridad Operativa
+
+Página 10 de 10
+
+Revisión 03: 14 de octubre de 2019
+
+Scanned with
+
+CS CamScanner
+        `;
+
+        // Function to remove specific problematic lines from the prefilledContent
+        function removeProblematicLines(content) {
+            let modifiedContent = content;
+
+            // Regex patterns for various metadata lines and artifacts
+            const patternsToRemove = [
+                // Specific problematic sub-list items from previous turns, ensuring they are removed from the source
+                `1. Cuando exista presunción motivada de la utilización
+ de la tarjeta para la comisión de un ilícito
+ administrativo o penal.`,
+                `2. Cuando se utilice la tarjeta para franquear el paso a
+ un vehículo o vehículos distintos del que porta al
+ titular de la misma, incluso cuando las personas del
+ otro vehículo tengan alguna vinculación con el
+ titular de la tarjeta.`,
+                // General metadata lines and artifacts
+                /Firmado por: SEBASTIAN NARANJO(?:[\s\n]+GONZALEZ)?/g, // Made GONZALEZ optional
+                /Cargo: JEFE DE SEGURIDAD OPERATIVA/g,
+                /Organización: AUTORIDAD PORTUARIA DE Fecha firma: \d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2} CEST\s*VALENCIA/g,
+                /Identificador UXTX Tvc\+ 0HP4 AKqq s4ew Pnts OvY/g,
+                /URL https?:\/\/[^\s]+\.gob\.es\/Sede\s*Electronica/g, // More general for URL, including "se.gob.es"
+                /valenciaport/g,
+                /Autoridad Portuaria de Valencia/g,
+                /ORDEN DEL SERVICIO/g,
+                /POLICIA PORTU/g,
+                /POLICIA PORTUA/g,
+                /Asunto: Normas de actuación para los agentes de la Policía Portuaria\s*en los controles de acceso a la zona controlada del Puerto\s*de Valencia, y de permanencia en la misma\./g,
+                /Unidad de Seguridad Operativa/g,
+                /Página \d+ de \d+:?/g,
+                /Revisión \d+: \d+ de \w+ de \d+/g,
+                /Scanned with/g,
+                /CS CamScanner/g,
+                /^\s*2\s*$/gm, // Isolated "2"
+                /^\s*11\s*$/gm, // Isolated "11"
+                /^\s*1\s*$/gm, // Isolated "1"
+                /^\s*101\s*$/gm, // Isolated "101"
+                /^\s* الان\s*$/gm, // Isolated Arabic text artifact
+                /^\s*A\s*$/gm, // Isolated "A"
+                /^\s*ARIA\s*$/gm, // Isolated "ARIA"
+                /Identificador UXTX Tvc\+ 0HP4 AKqq s4ew Prits OvY/g, // Specific Identificador pattern
+                /URL https?:\/\/se\.gob\.es\/Sede Electronica/g, // Specific URL pattern for "se.gob.es"
+                /URL https?:\/\/valenciaportse\.gob\.es\/Sede Electronica/g, // Specific URL pattern for "valenciaportse.gob.es"
+                /Identificador UXTX Tvc\+ OHP4 AKqq s4ew Prits OvY/g, // Specific Identificador pattern from point 4 and 13
+                // New pattern to remove the requested text from point 14
+                /EL JEFE DE SEGURIDAD OPERATIVA\s*Oficial de Protección de la APV\s*Sebastián Naranjo González/g
+            ];
+
+            patternsToRemove.forEach(pattern => {
+                if (typeof pattern === 'string') {
+                    const escapedPattern = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    const regex = new RegExp(escapedPattern.replace(/\n\s*/g, '\\s*\\n\\s*'), 'g');
+                    modifiedContent = modifiedContent.replace(regex, '');
+                } else {
+                    modifiedContent = modifiedContent.replace(pattern, '');
+                }
+            });
+
+            // Remove section 15 content
+            const section15Regex = /15\. NORMAS PARTICULARES[\s\S]*?(?=EL JEFE DE SEGURIDAD OPERATIVA|$)/;
+            modifiedContent = modifiedContent.replace(section15Regex, '').trim();
+
+            // Replace section 11 title
+            const oldSection11Title = `11. Pasajeros y acompañamiento con origen a Trasmed y Balearia`;
+            // Change to all uppercase for section 11 title
+            const newSection11Title = `11. PASAJEROS Y ACOMPAÑAMIENTO CON ORIGEN A TRASMED Y BALEARIA`;
+            modifiedContent = modifiedContent.replace(oldSection11Title, newSection11Title);
+
+            // Remove specific phrase from section 12 (already handled in previous turn)
+            const phraseToRemove12 = `Se
+ considerará utilización indebida para lo previsto en el
+ presente epígrafe:`;
+            modifiedContent = modifiedContent.replace(phraseToRemove12, '').trim();
+
+            // Specific reformatting for section 12, first bullet point (already handled in previous turn)
+            const oldText12_reformat = `✓ Por utilización de la
+ tarjeta por persona distinta de su
+ titular. Además de
+ retirar la tarjeta se identificará
+ plenamente a la persona que la porte (con todos los datos
+ de su filiación que figuran en el DNI), prohibiéndole el
+ acceso a la zona controlada salvo que pueda demostrar
+
+fehacientemente que va a realizar una actividad autorizada
+ en el interior de la zona controlada.`;
+
+            const newText12_reformat = `✓ Por utilización de la tarjeta por persona distinta de su titular. Además de retirar la tarjeta se identificará plenamente a la persona que la porte (con todos los datos de su filiación que figuran en el DNI), prohibiéndole el acceso a la zona controlada salvo que pueda demostrar fehacientemente que va a realizar una actividad autorizada en el interior de la zona controlada.`;
+
+            modifiedContent = modifiedContent.replace(oldText12_reformat, newText12_reformat);
+
+            // Reformat and separate the two specific bullet points in section 12
+            const oldBullet2_12 = `✓ Por utilización indebida de la tarjeta por su titular.
+✓ Por tratarse de una tarjeta suspendida. En este caso la
+ persona que porte la tarjeta suspendida deberá acreditar
+ fehacientemente que va a realizar una actividad autorizada
+ en el interior de la zona controlada para que se le franquee
+ el paso.`;
+
+            const newBullet2_12 = `✓ Por utilización indebida de la tarjeta por su titular.
+
+✓ Por tratarse de una tarjeta suspendida. En este caso la persona que porte la tarjeta suspendida deberá acreditar fehacientemente que va a realizar una actividad autorizada en el interior de la zona controlada para que se le franquee el paso.`;
+
+            modifiedContent = modifiedContent.replace(oldBullet2_12, newBullet2_12);
+
+
+            // Reduce multiple newlines to just two for consistent paragraph spacing
+            modifiedContent = modifiedContent.replace(/\n{3,}/g, '\n\n');
+
+            return modifiedContent.trim();
+        }
+
+        // Apply the removal function to the prefilledContent before parsing
+        prefilledContent = removeProblematicLines(prefilledContent);
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get references to the DOM elements
+            const rulesTextarea = document.getElementById('rulesText');
+            const sectionButtonsDiv = document.getElementById('sectionButtons');
+            const sectionContentDisplay = document.getElementById('sectionContentDisplay');
+
+            let allSections = []; // To store parsed sections
+
+            // Pre-fill the textarea with the modified content
+            rulesTextarea.value = prefilledContent;
+
+            /**
+             * Helper function to clean up content from PDF artifacts like headers/footers.
+             * This function is now minimal as most cleaning is done by removeProblematicLines.
+             */
+            function cleanContent(content) {
+                // Reduce multiple newlines to just two for consistent paragraph spacing
+                return content.replace(/\n{3,}/g, '\n\n').trim();
+            }
+
+            /**
+             * Parses the raw text from the textarea into structured sections.
+             * Each section will now include a 'level' property for indentation.
+             */
+            function parseRules(text) {
+                const sections = [];
+                // Regex to find numbered headings (e.g., "1. NORMAS GENERALES", "2.1. Cierre de los carriles automáticos")
+                // It captures the full heading string.
+                const headingRegex = /(\d+(\.\d+)*\.\s[^\n]+)/g; // Matches "1.", "2.1.", "3.2.1." etc.
+                let matches = [];
+                let match;
+
+                // Find all matches for rule headings
+                while ((match = headingRegex.exec(text)) !== null) {
+                    matches.push({
+                        fullHeading: match[1].trim(),
+                        startIndex: match.index,
+                        endIndex: headingRegex.lastIndex // End of the matched heading string
+                    });
+                }
+
+                if (matches.length === 0) {
+                    sections.push({ title: 'Contenido Completo', content: cleanContent(text), level: 1 });
+                    return sections;
+                }
+
+                // Filter out problematic sub-list items that should NOT be separate buttons.
+                // This heuristic now specifically targets single-digit list items (like "1.", "2.")
+                // that appear immediately after a line ending with a colon, implying they are
+                // part of an enumerated list within a larger section, not new sections.
+                const filteredMatches = [];
+                for (let i = 0; i < matches.length; i++) {
+                    const currentMatch = matches[i];
+                    const headingNumberPart = currentMatch.fullHeading.split('.')[0].trim();
+
+                    // Check if it's a single digit heading (e.g., "1.", "2.")
+                    if (headingNumberPart.length === currentMatch.fullHeading.indexOf('.') && !isNaN(parseInt(headingNumberPart))) {
+                        // Look at the text immediately preceding this match
+                        const textBeforeMatch = text.substring(0, currentMatch.startIndex).trim();
+                        const lastLineBeforeMatch = textBeforeMatch.split('\n').pop().trim();
+
+                        // If the line before ends with a colon, it's likely a sub-list item
+                        if (lastLineBeforeMatch.endsWith(':')) {
+                            // This is a problematic sub-item, do not add it as a separate section button
+                            continue;
+                        }
+                    }
+                    filteredMatches.push(currentMatch);
+                }
+
+
+                // Now use filteredMatches to extract content
+                for (let i = 0; i < filteredMatches.length; i++) {
+                    const currentMatch = filteredMatches[i];
+                    const nextMatch = filteredMatches[i + 1];
+                    let contentEndIndex;
+
+                    if (nextMatch) {
+                        contentEndIndex = nextMatch.startIndex;
+                    } else {
+                        contentEndIndex = text.length;
+                    }
+
+                    const rawContent = text.substring(currentMatch.endIndex, contentEndIndex).trim();
+                    const titleParts = currentMatch.fullHeading.split('.');
+                    let level = 1;
+                    // Determine level based on the number of numeric parts in the heading
+                    // "1." -> 1, "2.1." -> 2, "3.2.1." -> 3
+                    level = titleParts.slice(0, -1).filter(part => part.trim() !== '' && !isNaN(parseInt(part.trim()))).length;
+                    // Ensure minimum level is 1 for top-level headings
+                    if (level === 0 && titleParts[0].trim() !== '') {
+                        level = 1;
+                    }
+
+
+                    sections.push({
+                        title: currentMatch.fullHeading,
+                        content: cleanContent(rawContent),
+                        level: level
+                    });
+                }
+
+                return sections;
+            }
+
+            /**
+             * Renders buttons for each parsed section with indentation based on 'level'.
+             */
+            function renderButtons(sections) {
+                sectionButtonsDiv.innerHTML = ''; // Clear previous buttons
+                if (sections.length === 0) {
+                    sectionButtonsDiv.innerHTML = '<p class="text-gray-500 italic">No se encontraron secciones para organizar.</p>';
+                    return;
+                }
+
+                sections.forEach((section, index) => {
+                    const button = document.createElement('button');
+                    // Base classes
+                    let buttonClasses = 'w-full text-left py-2 px-4 rounded-lg font-semibold transition duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2';
+
+                    // Apply indentation based on level and new blue color scheme
+                    if (section.level === 1) {
+                        buttonClasses += ' bg-blue-100 hover:bg-blue-200 text-black'; // Light blue default, black text
+                    } else if (section.level === 2) {
+                        buttonClasses += ' ml-4 bg-blue-50 hover:bg-blue-100 text-black text-sm'; // Lighter blue default, black text
+                    } else if (section.level >= 3) {
+                        buttonClasses += ` ml-${4 * (section.level - 1)} bg-blue-25 hover:bg-blue-50 text-black text-xs`; // Even lighter blue default, black text
+                    }
+
+                    button.className = buttonClasses;
+                    button.textContent = section.title;
+                    button.addEventListener('click', () => {
+                        // Remove active class from all buttons
+                        Array.from(sectionButtonsDiv.children).forEach(btn => {
+                            btn.classList.remove('bg-blue-500', 'text-white', 'hover:bg-blue-600');
+                            // Reapply original background/text color based on level
+                            const originalClasses = btn.getAttribute('data-original-classes');
+                            if (originalClasses) {
+                                btn.className = originalClasses;
+                            }
+                        });
+                        // Store original classes before adding active ones
+                        button.setAttribute('data-original-classes', button.className);
+                        // Add active class to the clicked button
+                        button.classList.add('bg-blue-500', 'text-white', 'hover:bg-blue-600'); // Active button has white text
+
+                        displaySection(section.content, section.title); // Pass section title to displaySection
+                    });
+                    sectionButtonsDiv.appendChild(button);
+                });
+            }
+
+            /**
+             * Helper function to apply bolding to specific phrases within a given text.
+             * @param {string} text The text content to modify.
+             * @param {string[]} phrasesToBold An array of phrases to bold.
+             * @returns {string} The modified text with bolded phrases.
+             */
+            function applyBolding(text, phrasesToBold) {
+                let modifiedText = text;
+                phrasesToBold.forEach(phrase => {
+                    // Escape special regex characters in the phrase
+                    const escapedPhrase = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                    // Regex to match the phrase, ensuring it's a whole word or preceded/followed by specific characters
+                    // This regex tries to avoid bolding parts of other words.
+                    const regex = new RegExp(`(?<!<strong>)(?:^|\\b|\\s|\\W)(${escapedPhrase})(?:$|\\b|\\s|\\W)(?!<\\/strong>)`, 'gim');
+                    modifiedText = modifiedText.replace(regex, (match, p1) => {
+                        // Check if the match is already inside a <strong> tag to prevent double wrapping
+                        if (match.includes('<strong>') || match.includes('</strong>')) {
+                            return match;
+                        }
+                        return match.replace(p1, `<strong>${p1}</strong>`);
+                    });
+                });
+                return modifiedText;
+            }
+
+
+            /**
+             * Displays the content of a selected section, applying specific formatting.
+             * @param {string} content The raw content of the section.
+             * @param {string} sectionTitle The title of the section being displayed.
+             */
+            function displaySection(content, sectionTitle) {
+                let processedContent = content;
+
+                // Apply underlining specifically for section "2.1. Cierre de los carriles automáticos"
+                if (sectionTitle.startsWith("2.1.")) {
+                    processedContent = processedContent.replace(/Carriles afectados/g, '<u>Carriles afectados</u>');
+                    processedContent = processedContent.replace(/Horario de cierre/g, '<u>Horario de cierre</u>');
+                }
+
+                // Define phrases to bold for each section
+                const boldingRules = {
+                    "1. NORMAS GENERALES": [
+                        "Sólo se permitirá el acceso",
+                        "completamente identificadas",
+                        "personal e intransferible",
+                        "retirada por el agente",
+                        "prohibirán la entrada",
+                        "indicios que hicieren sospechar un intento de entrada fraudulenta",
+                        "prohibición de entrada"
+                    ],
+                    "2. HORARIO": [
+                        "operativos permanentemente",
+                        "cerrarán en horario nocturno y jornadas festivas",
+                        "Cualquier variación sobre este horario, sólo podrá decidirse por la Jefatura de Policía Portuaria",
+                        "Los carriles de control manual",
+                        "Los carriles automáticos se"
+                    ],
+                    "2.1. Cierre de los carriles automáticos": [
+                        "Carriles afectados",
+                        "Horario de cierre",
+                        "En los días laborables se cerrarán los",
+                        "21.00 horas",
+                        "22.00 horas",
+                        "06.30 horas",
+                        "14.30 horas",
+                        "Los sábados",
+                        "festivo",
+                        "festivos"
+                    ],
+                    "3. CONTROL DE USUARIOS": [
+                        "entregar la misma al agente de servicio",
+                        "comprobará que corresponde a su titular",
+                        "tarjeta no corresponde a su titular, está suspendida o caducada",
+                        "utilizar los mismos en el futuro",
+                        "carezcan de tarjeta de la APV, deberán presentar al agente cualquiera de los documentos identificativos"
+                    ],
+                    "4. PEATONES": [
+                        "controlará el acceso",
+                        "negando la entrada",
+                        "prohibirá el acceso de peatones",
+                        "En el Acceso Norte",
+                        "En el Acceso Sur"
+                    ],
+                    "5. FUERZAS Y CUERPOS DE SEGURIDAD Y OTROS FUNCIONARIOS": [
+                        "tienen autorización de entrada",
+                        "franqueará el paso sin más trámite",
+                        "deberán acreditarse",
+                        "deberán justificar su necesidad de acceso"
+                    ],
+                    "6. TAXIS": [
+                        "Sólo están autorizados a entrar",
+                        "no existe una autorización general de paso",
+                        "identificará siempre al menos a uno de ellos",
+                        "identificará siempre al conductor del taxi"
+                    ],
+                    "7. PESCADORES DE RECREO": [
+                        "sólo podrán acceder a la misma mediante autobús",
+                        "descartándose el uso de vehículo privado",
+                        "prestando especial atención al cumplimiento del punto 6: \"Horarios y condiciones de acceso al Puerto\""
+                    ],
+                    "8. CONSORCIO VALENCIA 2007": [
+                        "no están autorizados a utilizar la zona de acceso controlado"
+                    ],
+                    "9. CONGESTIÓN DE TRÁFICO": [
+                        "no constituye motivo suficiente para franquear el paso",
+                        "sin tomar datos de los conductores",
+                        "tomará datos de los conductores de motocicletas",
+                        "cuya justificación de entrada pueda resultar dudosa"
+                    ],
+                    "10. AVERÍAS DE LAS BARRERAS": [
+                        "no constituyen motivo suficiente para franquear el paso",
+                        "comunicarlo sin demora al jefe de servicio",
+                        "reforzar la posta de control"
+                    ],
+                    "11. PASAJEROS Y ACOMPAÑAMIENTO CON ORIGEN A TRASMED Y BALEARIA": [
+                        "sólo están autorizados a utilizar la zona de acceso controlado del Puerto de Valencia cuando el buque al que se dirijan ya esté atracado en el puerto",
+                        "deberán exhibir el billete o la reserva del mismo con algún identificador",
+                        "se les denegará el paso por la zona controlada",
+                        "están autorizados a utilizar la zona de acceso controlado",
+                        "NO están autorizados a utilizar la zona de acceso controlado a través de los controles de los accesos Norte y Sur",
+                        "Deberán salir obligatoriamente por la salida de la Puerta de Nazaret",
+                        "no estando autorizados en ningún caso a utilizar la zona controlada a partir del Acceso Norte",
+                        "Podrán utilizar cualquiera de las dos salidas (Norte o Sur)"
+                    ],
+                    "12. RETIRADA DE TARJETAS DE ACCESO": [
+                        "Por utilización de la tarjeta por persona distinta de su titular. Además de retirar la tarjeta se identificará plenamente a la persona que la porte (con todos los datos de su filiación que figuran en el DNI), prohibiéndole el acceso a la zona controlada salvo que pueda demostrar fehacientemente que va a realizar una actividad autorizada en el interior de la zona controlada.",
+                        "Por utilización indebida de la tarjeta por su titular.",
+                        "Por tratarse de una tarjeta suspendida. En este caso la persona que porte la tarjeta suspendida deberá acreditar fehacientemente que va a realizar una actividad autorizada en el interior de la zona controlada para que se le franquee el paso.",
+                        "Cuando la tarjeta esté caducada.",
+                        "Cuando el deterioro de la misma haga imposible la identificación de la persona autorizada."
+                    ],
+                    "13. CONTROLES DE PERMANENCIA EN LA ZONA CONTROLADA": [
+                        "podrá ordenar el establecimiento de controles aleatorios",
+                        "justifiquen el motivo de su estancia",
+                        "ordenará su salida inmediata"
+                    ],
+                    "14. INCREMENTO DEL NIVEL DE PROTECCIÓN": [
+                        "se adoptarán las medidas de control adicionales que ordene la Jefatura de Policía Portuaria",
+                        "se adoptarán las medidas de control adicionales que ordene el mando de las Fuerzas y Cuerpos de Seguridad"
+                    ]
+                };
+
+                // Apply bolding based on the section title
+                const phrases = boldingRules[sectionTitle];
+                if (phrases) {
+                    processedContent = applyBolding(processedContent, phrases);
+                }
+
+                sectionContentDisplay.innerHTML = `<p class="whitespace-pre-wrap">${processedContent}</p>`;
+            }
+
+            /**
+             * Orchestrates parsing and rendering sections.
+             */
+            function parseAndRenderSections() {
+                const rulesContent = rulesTextarea.value.trim();
+                if (!rulesContent) {
+                    sectionButtonsDiv.innerHTML = '<p class="text-red-500 font-semibold">No hay texto para analizar.</p>';
+                    sectionContentDisplay.innerHTML = '<p class="text-gray-500 italic">Selecciona una sección para ver su contenido aquí.</p>';
+                    return;
+                }
+                allSections = parseRules(rulesContent);
+                renderButtons(allSections);
+            }
+
+            // Automatically load and organize content on page load
+            parseAndRenderSections();
+            if (allSections.length > 0) {
+                // Find and display section 12 specifically
+                const section12 = allSections.find(section => section.title.startsWith('12.'));
+                if (section12) {
+                    // Find the button corresponding to section 12
+                    const buttons = Array.from(sectionButtonsDiv.children);
+                    const button12 = buttons.find(btn => btn.textContent.startsWith('12.'));
+                    if (button12) {
+                        // Programmatically click the button to trigger its active state and display content
+                        button12.click();
+                    }
+                } else {
+                    // Fallback to clicking the first button if section 12 is not found
+                    const firstButton = sectionButtonsDiv.querySelector('button');
+                    if (firstButton) {
+                        firstButton.click();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
